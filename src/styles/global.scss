@@ -821,6 +821,23 @@ button.shareBtn {
           }
         }
 
+        // 본문 직속 figure(이미지·표 등) — 데모 컴포넌트 내부 figure(.fig 등)에 전파되지 않게 직속(>)으로 한정
+        > figure:not([class]) {
+          margin: rem(16) 0 rem(24);
+
+          > p {
+            margin: 0;
+          }
+
+          > figcaption {
+            margin-top: rem(8);
+            font-size: rem(14);
+            line-height: 1.5;
+            text-align: center;
+            color: #666;
+          }
+        }
+
         figcaption.references {
           font-size: 80%;
           color: #666;

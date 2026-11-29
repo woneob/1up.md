@@ -1,0 +1,201 @@
+---
+title: |-
+  선택 항목이 두 개뿐인 탭,
+  어떤 것이 선택된 것일까?
+description: >
+  과거 서류철 모양을 본뜬 탭은 본문과 한 면으로 이어져 있어 탭이 몇 개든 선택 상태가 분명했다.
+  하지만 플랫 디자인을 거치며 형태를 잃은 탭은 항목 사이의 상대적인 차이에만 기대게 되었고,
+  항목이 두 개뿐일 때는 어느 쪽이 선택된 것인지조차 알 수 없게 되었다.
+  비교가 아닌 상태 자체를 인지할 수 있는 탭 UI를 만드는 방법을 살펴본다.
+pubDate: '2026-11-30T01:10:42+09:00'
+tags:
+  - UX
+  - UI
+  - accessibility
+  - tab
+references:
+  - title: 'Tabs, Used Right'
+    url: 'https://www.nngroup.com/articles/tabs-used-right/'
+    note: 'Nielsen Norman Group, 2024. 서류철에서 온 고전 탭과 단순화된 현대 탭, 선택된 탭과 패널의 연결'
+  - title: 'Tab (interface)'
+    url: 'https://en.wikipedia.org/wiki/Tab_(interface)'
+    note: 'Wikipedia. 종이 서류철·카드 색인의 견출지에서 온 탭 UI의 유래와 역사'
+  - title: 'Von Restorff Effect'
+    url: 'https://lawsofux.com/von-restorff-effect/'
+    note: 'Laws of UX'
+  - title: '게슈탈트 심리학'
+    url: 'https://ko.wikipedia.org/wiki/%EA%B2%8C%EC%8A%88%ED%83%88%ED%8A%B8_%EC%8B%AC%EB%A6%AC%ED%95%99'
+    note: '위키백과. 전경과 배경(상과 배경)의 분리와 다중안정성'
+  - title: 'Why Toggle Buttons Are Confusing'
+    url: 'https://uxmovement.com/buttons/why-toggle-buttons-are-confusing/'
+    note: 'UX Movement. 두 항목 버튼에서 색을 반전시키는 배색(Inverted Color Scheme)이 선택 상태를 모호하게 만드는 이유'
+  - title: 'Tabs – Guidelines'
+    url: 'https://m3.material.io/components/tabs/guidelines'
+    note: 'Material Design 3. 활성 탭 인디케이터(Active indicator)로 선택 상태를 표시하는 탭 구조'
+  - title: 'Segmented buttons'
+    url: 'https://m3.material.io/components/segmented-buttons/overview'
+    note: 'Material Design 3'
+  - title: 'Segmented controls'
+    url: 'https://developer.apple.com/design/human-interface-guidelines/segmented-controls'
+    note: 'Apple Human Interface Guidelines'
+  - title: 'Tabs Pattern'
+    url: 'https://www.w3.org/WAI/ARIA/apg/patterns/tabs/'
+    note: 'WAI-ARIA Authoring Practices Guide. `role="tab"`과 `aria-selected`'
+---
+
+import TabEvolutionDemo from './demos/tab-evolution/index.astro';
+import SolutionCueDemo from './demos/solution-cue/index.astro';
+
+<dfn>탭</dfn>은 한 공간에서 여러 콘텐츠를 번갈아 보여줄 때 흔히 사용하는 UI다.
+여러 콘텐츠를 한자리에 겹쳐 두었으니 지금 어느 탭이 선택되어 있는지 알려주기 위해, 선택된 탭의 배경색이나 글자색, 굵기등을 선택되지 않은 다른 탭과 다르게 표현한다.
+평소에는 아무런 고민 없이 눈으로 훑고 지나가는 익숙한 방식이다.
+
+그런데 선택할 수 있는 탭 항목이 딱 두 개뿐일 때는 가끔 예상치 못한 순간에 멈칫하게 된다.
+위 이미지의 탭을 보자. 지금 선택되어 있는 항목은 밝은 바탕의 'In Stock'일까, 어두운 바탕의 'Sold Out'일까?
+
+두 항목의 모양이 서로 다르다는 사실은 한눈에 보이지만, 막상 어느 쪽이 선택된 상태인지는 선뜻 답하기 어렵다.
+익숙하게 사용하던 탭인데도 왜 선택지가 두 개가 되는 순간 이렇게 아리송해지는 걸까?
+
+---
+
+## 탭은 잘못이 없다
+
+UI의 탭은 종이 서류철이나 노트에 붙여 사용하던 견출지(인덱스 탭)를 화면으로 옮겨 온 것이다.
+종이에 붙여 놓은 탭은 지금 펼쳐 놓은 페이지와 이어져 있어서 어느 페이지를 보고 있는지 한눈에 알 수 있다.
+
+<figure>
+
+![스프링 노트의 각 페이지 가장자리에 Plan, Design, Develop, Test 견출지가 차례대로 붙어 있는 모습](images/index-tabs.jpg)
+
+<figcaption>탭 UI의 모티브가 된 종이 문서의 견출지(인덱스 탭)</figcaption>
+</figure>
+
+사물의 생김새를 그대로 본뜨던 <ruby>스큐어모피즘<rt lang="en">Skeuomorphism</rt></ruby> 시절의 탭은 이 실물의 구조를 충실히 따랐다.
+선택된 탭은 본문 패널과 테두리가 한 면으로 이어진 채 맨 앞으로 나오고, 선택되지 않은 탭은 뒤쪽 서류에 붙어 있는 것처럼 한 단 낮게 겹쳐 그려졌다.
+지금 어느 화면이 열려 있는지를 형태 자체로 분명히 보여주기 때문에, 다른 탭과 스타일을 비교할 필요도 없었고 항목이 열 개든 두 개든 헷갈릴 이유가 없었다.
+
+그러나 플랫 디자인으로 세대가 바뀌면서 탭은 급격히 단순해졌다.
+[닐슨 노먼 그룹(NN/g)이 설명하듯](https://www.nngroup.com/articles/tabs-used-right/), 현대의 탭은 서류철을 연상시키던 입체감과 패널을 감싸던 테두리를 걷어내는 방향으로 바뀌었다.
+본문과 이어지던 면도, 앞뒤로 겹치던 깊이도 모두 사라지고 나니 화면에 남은 것은 본문과 동떨어진 네모 칸이나 글자 몇 개뿐이다.
+
+<TabEvolutionDemo />
+
+문제가 생긴 것은 탭 자체 때문이 아니라, 시대의 흐름에 맞춰 형태를 덜어내는 과정에서 **탭의 <dfn><ruby>시각적 단서<rt lang="en">Visual Cue</rt></ruby></dfn>까지 함께 사라졌기 때문**이다.
+스스로 상태와 역할을 알려주던 구조적 형태가 사라지고 나니, 선택 상태를 드러낼 수단은 오직 **주변 항목과 스타일을 다르게 표현하는 것**밖에 남지 않았다.
+
+---
+
+## 왜 항목이 두 개일 때 문제가 되는가?
+
+글자색이나 배경색, 굵기 차이만으로 선택 상태를 표현하면, 사용자는 **여럿 가운데 혼자만 다른 모양을 찾아내는 방식**으로 선택된 탭을 알아보게 된다.
+이는 여럿 가운데 홀로 다른 하나가 눈에 띄는 <dfn><ruby>폰 레스토프 효과<rt lang="en">Von Restorff Effect</rt></ruby></dfn>를 이용한 것으로, 항목이 세 개 이상일 때는 같은 모양을 한 나머지 항목들이 '선택되지 않은 기본 상태'가 되고 그 속에서 혼자 모양이 다른 하나가 자연스럽게 '선택된 상태'로 보인다.
+
+<figure>
+
+![흰 운동화 여러 켤레 사이에 놓인 빨간 운동화 한 켤레](images/von-restorff-effect.jpg)
+
+<figcaption>같은 모양의 흰 운동화들 사이에서 홀로 색이 다른 빨간 운동화가 단번에 눈에 띄는 폰 레스토프 효과</figcaption>
+</figure>
+
+하지만 항목이 두 개로 줄어드는 순간 이 전제가 무너진다. **항목이 둘뿐이면 기준이 되어 줄 다수가 없기 때문이다.**
+네모난 틀 하나를 반으로 나누어 한쪽은 밝은 색, 다른 한쪽은 어두운 색으로 빈틈없이 채워 놓으면, 눈앞에는 그저 서로 다른 두 개의 모양이 대등하게 맞서 있을 뿐이다.
+어두운 쪽을 '눌려서 들어간 상태'로 볼 수도 있고, 밝은 쪽을 '불이 켜진 상태'로 볼 수도 있다.
+
+결국 사용자는 화면을 직관적으로 인지하는 대신, 두 스타일의 차이가 무엇을 뜻하는지 스스로 해석해야 한다.
+**두 항목이 서로 다르다는 것을 알아보는 것과, 어느 쪽이 선택되었는지 알아보는 것은 전혀 다른 문제다.**
+
+---
+
+## 선택 상태와 비선택 상태를 어떻게 구별할까
+
+항목이 두 개뿐일 때 사용자가 망설이지 않게 하려면, 두 항목의 모양을 단순히 다르게 두는 것을 넘어 **어느 쪽이 선택된 상태이고 어느 쪽이 선택되지 않은 상태인지를 명확히 구별해 표현**해야 한다.
+
+이를 위해 시각적 단서를 두 종류로 나누어 생각해 보자.
+
+| 구분 | 시각적 요소 | 작동 방식과 한계 |
+| :--- | :--- | :--- |
+| **상대적인 단서** | 글자색, 배경색 반전, 명도, 굵기 | 옆 항목과 비교해야만 의미가 생긴다. 항목이 둘뿐이면 어느 쪽이 선택인지 단정할 수 없다. |
+| **절대적인 단서** | 본문 패널과의 연결, 탭 인디케이터, 트랙 안의 독립된 면·테두리, 체크 아이콘 | **그 항목 하나만 떼어 놓고 봐도** 선택되었음을 알 수 있다. 항목이 두 개뿐이어도 뜻이 분명하다. |
+
+비교할 다른 항목이 없는 두 항목 탭에서는 상대적인 차이에만 의존하지 말고, 누가 봐도 선택된 상태를 알 수 있는 **절대적인 형태 단서**를 더해야 한다.
+
+### 1. 본문 패널과의 연결이나 탭 인디케이터 표시
+
+가장 정석적인 방법은 탭의 본래 메타포대로 **선택된 탭과 아래 콘텐츠 패널이 서로 연결되어 있음을 시각적으로 보여주는 것**이다.
+닐슨 노먼 그룹 역시 탭 설계 지침에서 선택된 탭을 강조하는 데 그치지 말고 아래 패널과 시각적으로 이어 붙이라고 권한다.
+
+그렇다고 과거의 입체적인 서류철 그래픽을 그대로 되살릴 필요는 없다.
+플랫한 화면에서도 선택된 탭의 바닥 테두리를 터서 **아래 패널과 같은 배경색으로 이어 주거나**, 탭과 패널 사이의 경계선 위에 선택된 탭을 가리키는 [<ruby>탭 인디케이터<rt lang="en">Tab Indicator</rt></ruby>](https://m3.material.io/components/tabs/guidelines)를 얹는 것만으로 충분하다.
+이어진 면이나 탭 인디케이터처럼 '선택된 쪽에만 존재하는 단서'가 생기므로, 항목이 두 개뿐이어도 어느 쪽이 열려 있는지 즉시 인지할 수 있다.
+
+<SolutionCueDemo variant="panel" />
+
+<aside class="postSubnote">
+글자 아래에 굵은 수평 막대를 그어 선택 상태를 표시하는 <dfn>탭 인디케이터</dfn> 방식은 2011년 구글의 Android 4.0(Holo 테마) 액션바 탭에서 처음 대중화되었고, 이후 2014년 Material Design에서 <dfn>Active tab indicator</dfn>라는 이름으로 정립되면서 서류철 테두리를 걷어낸 현대 플랫 탭의 대표적인 표준으로 자리 잡았다.
+</aside>
+
+### 2. '바탕과 선택 면을 분리'하거나 '선택 기호'를 더하기
+
+본문 패널과 떨어진 박스나 캡슐 틀 안에 두 항목을 묶어 표현하는 디자인(세그먼티드 컨트롤 형태)을 사용하고 싶다면, **두 칸을 50:50으로 빈틈없이 채워 배경색과 글자색만 서로 반전시키는 방식은 피해야 한다.**
+[UX Movement의 분석](https://uxmovement.com/buttons/why-toggle-buttons-are-confusing/)에서 지적하듯, 한쪽은 어두운 면에 흰 글자, 다른 한쪽은 밝은 면에 어두운 글자로 반전시켜 놓으면 두 칸이 서로 너무 달라 비교의 기준점이 사라지고, 양쪽 모두 나름대로 강조된('켜진' 혹은 '눌린') 모양을 갖게 되어 어느 쪽이 선택된 상태인지 판단할 수 없게 된다.
+
+이 형태의 모호함은 두 가지 방법으로 풀 수 있다.
+
+첫 번째는 [게슈탈트 심리학의 전경과 배경 원리](https://ko.wikipedia.org/wiki/%EA%B2%8C%EC%8A%88%ED%83%88%ED%8A%B8_%EC%8B%AC%EB%A6%AC%ED%95%99)를 이용해 **바깥 바탕과 선택된 면을 구조적으로 분리하는 것**이다.
+두 영역이 같은 면적과 비중으로 맞서 있으면 어느 쪽도 배경으로 확정되지 않아 두 가지 해석 사이를 오가는 <dfn><ruby>다중안정성<rt lang="en">Multistability</rt></ruby></dfn> 상태에 빠지지만, 한 영역이 다른 영역을 바깥에서 둘러싸고 있으면 사람의 시각은 둘러싸고 있는 넓은 영역을 <ruby>배경<rt lang="en">Ground</rt></ruby>으로, 그 안에 둘러싸인 작은 닫힌 도형을 주인공인 <ruby>전경<rt lang="en">Figure</rt></ruby>으로 지각한다.
+따라서 바깥 틀(트랙) 안쪽에 여백을 두어 두 항목이 하나의 공통된 바탕(배경)을 공유하게 하고 선택된 항목에만 카드나 알약 모양의 독립된 면(전경)을 씌워 주면, 대등한 'A 또는 B'가 아니라 **'A와 B가 놓인 바탕 위에서 A가 선택되었다'** 고 인지하게 된다.
+
+두 번째는 [Material Design 3의 세그먼티드 버튼](https://m3.material.io/components/segmented-buttons/overview)처럼 **선택된 항목에 체크(✓) 아이콘 같은 명시적인 선택 기호를 더하는 것**이다.
+바깥 여백 없이 두 칸이 경계선을 맞대고 있는 캡슐 형태를 사용하더라도, 선택된 항목 앞에 체크 표시가 함께 나타나면 색상이나 면적의 위계를 따질 필요 없이 기호 자체로 선택 상태가 즉시 전달된다.
+
+<SolutionCueDemo variant="segmented" />
+
+이처럼 탭 인디케이터나 테두리, 체크 아이콘처럼 **형태로 그려진 단서**를 갖추면, 색각 이상이나 고대비 모드처럼 색상 차이가 무력화되는 환경에서도 선택 상태가 사라지지 않고 온전히 전달된다.
+
+---
+
+## 겉모양과 상관없이 코드에는 명확한 상태 남기기
+
+시각적으로 인지 가능한 UI를 만들었다면, 화면을 보지 못하는 스크린 리더 사용자에게도 선택 상태가 똑같이 전달되도록 코드에 의미를 남겨야 한다.
+스크린 리더는 CSS로 그린 모양을 보지 않고 HTML의 역할(`role`)과 상태 속성을 읽는다. 이때 기준은 **겉모양이 아니라 그 UI가 실제로 하는 일**이다.
+
+- **아래쪽 콘텐츠 패널을 전환한다면 (`role="tab"`):**
+  겉모양을 박스나 캡슐 형태로 디자인했더라도, 눌렀을 때 아래쪽 화면 영역이 바뀐다면 역할은 **탭**이다. [WAI-ARIA 탭 패턴](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/)에 따라 `role="tablist"`, `role="tab"`, `role="tabpanel"` 구조를 갖추고 선택 상태를 `aria-selected="true"`로 알린다.
+- **같은 화면 안에서 보기 방식이나 설정값만 바꾼다면 (`radiogroup` / `aria-pressed`):**
+  패널 전환 없이 목록의 정렬 순서, 보기 방식(리스트형/격자형), 단위(°C/°F) 같은 옵션을 고르는 컨트롤이라면 탭이 아니라 라디오 그룹(`role="radiogroup"`과 `role="radio"`)이나 토글 버튼 묶음(`aria-pressed`)으로 마크업하는 것이 맞다.
+
+```html
+<div role="tablist" aria-label="상품 재고 상태">
+  <button type="button" role="tab" id="tab-in-stock" aria-selected="false" aria-controls="panel-in-stock" tabindex="-1">In Stock</button>
+  <button type="button" role="tab" id="tab-sold-out" aria-selected="true" aria-controls="panel-sold-out">Sold Out</button>
+</div>
+<div role="tabpanel" id="panel-in-stock" aria-labelledby="tab-in-stock" hidden>…</div>
+<div role="tabpanel" id="panel-sold-out" aria-labelledby="tab-sold-out">…</div>
+```
+
+선택된 탭의 CSS 스타일 역시 `.is-active` 같은 별도 클래스 대신 `[aria-selected="true"]` 속성 선택자에 직접 걸어 두면, 화면에 보이는 상태와 스크린 리더가 읽는 상태가 어긋날 일이 없다.
+
+```css
+[role="tab"][aria-selected="true"] {
+  border-bottom: 3px solid currentColor;
+  font-weight: 700;
+}
+```
+
+---
+
+## 맺으며
+
+스큐어모피즘 시절의 탭이 촌스러워 보일지는 몰라도, 적어도 사용자에게 "지금 어느 탭이 열려 있는가?"라는 수수께끼를 내지는 않았다.
+플랫 디자인을 거치며 불필요한 장식을 덜어낸 것은 좋은 일이지만, 상태를 설명해 주던 시각적 단서까지 함께 덜어내 버리면 단순함이 아니라 모호함이 된다.
+
+선택 항목이 두 개뿐인 탭을 설계할 때는 다음 세 가지를 기억하자.
+
+1. **비교 없이도 읽히는 형태인가:** 옆 항목과 비교하지 않고 그 항목 하나만 봐도 선택되었음을 알 수 있는 절대적 단서(탭 인디케이터, 패널과의 연결, 트랙과 분리된 면·체크 표시)가 있는가?
+1. **선택되지 않은 항목도 누를 수 있어 보이는가:** 두 항목 모두 또렷이 읽히며, 선택된 쪽과 선택되지 않은 쪽의 위계가 분명한가?
+1. **코드와 시각 상태가 일치하는가:** 컴포넌트가 하는 일에 맞게 `role="tab"`과 `aria-selected="true"`로 선택 상태가 명시되어 있는가?
+
+UI를 설계할 때 목표는 두 항목을 '서로 다르게 표현하는 것'에 그치지 않는다.
+사용자가 그 차이의 뜻을 해석하느라 멈칫하지 않고, 보자마자 현재 상태를 곧바로 인지할 수 있게 만드는 것이다.
+
+> **차이를 만드는 것과 상태를 보여주는 것은 다르다.**

@@ -1,0 +1,299 @@
+---
+// 본문 인라인 데모. 두 항목 탭의 선택 상태를 분명하게 구별하는 해결책 예시.
+// - variant="panel": 1) 하단 인디케이터 막대  2) 본문 패널과 한 면으로 이어진 탭
+// - variant="segmented": 1) 바깥 트랙과 분리된 선택 면  2) 선택 항목에 테두리 + 체크 아이콘 병기
+// - 탭은 눌러서 전환(../tablist.js), 선택 스타일은 aria-selected 에 연결
+const { variant = 'panel' } = Astro.props;
+const items = ['In Stock', 'Sold Out'];
+
+const configs = {
+  panel: [
+    {
+      key: 'connected',
+      title: '패널과 한 면으로 연결',
+      note: '선택된 탭만 바닥 경계를 트고 아래 패널과 같은 흰 바탕으로 이어 한 덩어리임을 보여준다.',
+    },
+    {
+      key: 'indicator',
+      title: '탭 인디케이터',
+      note: '탭 영역 바닥 구분선 위에 선택된 탭 자리에만 굵은 인디케이터 막대를 두어 현재 열린 탭을 가리킨다.',
+    },
+  ],
+  segmented: [
+    {
+      key: 'track',
+      title: '바깥 트랙과 선택된 면 분리',
+      note: '트랙 안쪽에 여백을 두고 선택된 항목에만 독립된 면과 테두리를 띄워 바탕과 위계를 나눈다.',
+    },
+    {
+      key: 'check',
+      title: '명시적인 선택 기호(체크 아이콘)',
+      note: '선택된 항목 앞에 체크 표시를 함께 두어 색상이나 명암 차이 없이도 선택 상태를 즉시 알린다.',
+    },
+  ],
+};
+
+const figures = configs[variant] ?? configs.panel;
+---
+
+<div class="sc-demo">
+  {figures.map((fig) => (
+    <figure class="fig">
+      <div class={`frame frame--${fig.key}`}>
+        <div class="tabs" role="tablist" aria-label={`${fig.title} 예시`} data-demo-tablist>
+          {items.map((label, i) => (
+            <button
+              type="button"
+              class="tab"
+              role="tab"
+              aria-selected={String(i === 0)}
+              tabindex={i === 0 ? 0 : -1}
+            >
+              {fig.key === 'check' && (
+                <svg class="check" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m5 12.5 4.5 4.5L19 7.5" />
+                </svg>
+              )}
+              <span class="tab-label" data-label={label}>{label}</span>
+            </button>
+          ))}
+        </div>
+        <div class="panel" aria-hidden="true">
+          <span class="line" />
+          <span class="line" />
+          <span class="line line--short" />
+        </div>
+      </div>
+      <figcaption class="caption">
+        <span class="title">{fig.title}</span>
+        <span class="note">{fig.note}</span>
+      </figcaption>
+    </figure>
+  ))}
+</div>
+
+<style lang="scss">
+  @use '../demo' as *;
+
+  .sc-demo {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: rem(16);
+    margin: rem(24) 0;
+    color-scheme: light;
+
+    @media (max-width: $bp-mobile) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .fig {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: rem(14);
+    margin: 0;
+    min-width: 0;
+    padding: rem(20);
+    border: 1px solid #e3e3e3;
+    border-radius: rem(10);
+    background: #f9f9f9;
+
+    @media (max-width: $bp-mobile) {
+      padding: rem(16) rem(14);
+    }
+  }
+
+  .frame {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tabs {
+    display: flex;
+  }
+
+  .tab {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #444;
+    font: inherit;
+    font-size: rem(15);
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid #315bb5;
+      outline-offset: -2px;
+    }
+  }
+
+  .tab-label {
+    @include stable-label;
+  }
+
+  .panel {
+    flex: 1;
+    display: grid;
+    align-content: start;
+    gap: rem(8);
+    padding: rem(20) rem(18) rem(24);
+    border: 1px solid #c8c8c8;
+    border-radius: rem(6);
+    background: #fff;
+  }
+
+  .line {
+    block-size: rem(8);
+    border-radius: rem(4);
+    background: #e4e4e4;
+    &--short { inline-size: 60%; }
+  }
+
+  // 1-A. 패널과 한 면으로 연결된 탭 — 비선택 탭도 탭 형태(테두리·바탕)를 유지하되 바닥이 막혀 있고, 선택 탭만 패널과 한 면으로 트임
+  .frame--connected {
+    .tabs {
+      gap: rem(4);
+      padding-inline-start: rem(10);
+    }
+    .tab {
+      position: relative;
+      padding: rem(8) rem(18);
+      border: 1px solid #c8c8c8;
+      border-bottom: 0;
+      border-radius: rem(6) rem(6) 0 0;
+      background: #e8e8e8;
+      color: #555;
+
+      &[aria-selected='true'] {
+        z-index: 1;
+        margin-bottom: -1px;
+        border-color: #c8c8c8;
+        background: #fff;
+        color: #222;
+        font-weight: 700;
+      }
+    }
+  }
+
+  // 1-B. 하단 인디케이터 막대
+  .frame--indicator {
+    .tabs {
+      gap: rem(4);
+      padding-inline: rem(8);
+      border: 1px solid #c8c8c8;
+      border-bottom: 1px solid #dcdcdc;
+      border-radius: rem(6) rem(6) 0 0;
+      background: #fff;
+    }
+    .tab {
+      position: relative;
+      padding: rem(9) rem(14) rem(11);
+      color: #555;
+
+      &[aria-selected='true'] {
+        padding-bottom: rem(8);
+        border-bottom: 3px solid #2563eb;
+        color: #222;
+        font-weight: 700;
+      }
+    }
+    .panel {
+      border-top: 0;
+      border-radius: 0 0 rem(6) rem(6);
+    }
+  }
+
+  // 2-A. 바깥 트랙과 선택된 면을 여백과 테두리로 분리
+  .frame--track {
+    .tabs {
+      align-self: start;
+      gap: rem(2);
+      margin-bottom: rem(10);
+      padding: rem(4);
+      border: 1px solid #c8c8c8;
+      border-radius: rem(8);
+      background: #e4e4e7;
+    }
+    .tab {
+      padding: rem(6) rem(16);
+      border: 1px solid transparent;
+      border-radius: rem(5);
+      color: #444;
+
+      &[aria-selected='true'] {
+        border-color: #bcbcbc;
+        background: #fff;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+        color: #222;
+        font-weight: 700;
+      }
+    }
+  }
+
+  // 2-B. 테두리 + 채움 + 명시적인 체크 아이콘 (Material 3 방식)
+  .frame--check {
+    .tabs {
+      align-self: start;
+      margin-bottom: rem(10);
+      border: 1px solid #bcbcbc;
+      border-radius: rem(999);
+      background: #fff;
+      overflow: hidden;
+    }
+    .tab {
+      display: flex;
+      align-items: center;
+      gap: rem(5);
+      padding: rem(7) rem(16);
+      color: #444;
+
+      & + .tab {
+        border-left: 1px solid #bcbcbc;
+      }
+
+      .check {
+        display: none;
+      }
+
+      &[aria-selected='true'] {
+        background: #dfe7fb;
+        color: #1d3f91;
+        font-weight: 700;
+
+        .check {
+          display: block;
+          inline-size: rem(16);
+          block-size: rem(16);
+          fill: none;
+          stroke: currentColor;
+          stroke-width: 2.5;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+        }
+      }
+    }
+  }
+
+  .caption {
+    display: grid;
+    gap: rem(2);
+    padding-inline: rem(5);
+  }
+  .title {
+    color: #222;
+    font-size: rem(14);
+    font-weight: 600;
+  }
+  .note {
+    color: #555;
+    font-size: rem(13);
+    line-height: 1.5;
+  }
+</style>
+
+<script>
+  import '../tablist.js';
+</script>
