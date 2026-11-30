@@ -1,0 +1,194 @@
+---
+// 본문 인라인 데모. 서류철 탭과 단순화된 탭 비교. 탭은 눌러서 전환(../tablist.js).
+// - classic: 선택 탭이 본문 면과 이어져 앞으로 나오고, 나머지는 뒤에 겹침 → 탭 하나만 봐도 선택 여부 판단
+// - flat: 본문과 떨어진 두 칸(도입 데모와 같은 색, 선택 = 흰 칸) → 두 칸의 차이로만 구분
+// - 선택 스타일은 aria-selected 에 연결
+const items = ['In Stock', 'Sold Out'];
+const figures = [
+  {
+    key: 'classic',
+    title: '서류철 탭',
+    note: '선택된 탭이 본문과 한 면으로 이어져 맨 앞으로 나오므로, 지금 어느 쪽이 선택되었는지 쉽게 알 수 있다.',
+  },
+  {
+    key: 'flat',
+    title: '단순화된 탭',
+    note: '본문과 떨어진 두 칸이 서로의 차이로만 구분되어, 어느 쪽이 선택된 상태인지 알기 어렵다.',
+  },
+];
+---
+
+<div class="te-demo">
+  {figures.map((fig) => (
+    <figure class="fig">
+      <div class={`frame frame--${fig.key}`}>
+        <div class="tabs" role="tablist" aria-label={`${fig.title} 예시`} data-demo-tablist>
+          {items.map((label, i) => (
+            <button type="button" class="tab" role="tab" aria-selected={String(i === 0)} tabindex={i === 0 ? 0 : -1}>
+              {label}
+            </button>
+          ))}
+        </div>
+        <div class="panel" aria-hidden="true">
+          <span class="line" />
+          <span class="line" />
+          <span class="line line--short" />
+        </div>
+      </div>
+      <figcaption class="caption">
+        <span class="title">{fig.title}</span>
+        <span class="note">{fig.note}</span>
+      </figcaption>
+    </figure>
+  ))}
+</div>
+
+<style lang="scss">
+  .te-demo {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: rem(16);
+    margin: rem(24) 0;
+    color-scheme: light;
+
+    @media (max-width: $bp-mobile) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  // 두 그림의 높이를 맞춰 캡션 위치 정렬
+  .fig {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: rem(14);
+    margin: 0;
+    min-width: 0;
+    padding: rem(20);
+    border: 1px solid #e3e3e3;
+    border-radius: rem(10);
+    background: #f9f9f9;
+
+    @media (max-width: $bp-mobile) {
+      padding: rem(16) rem(14);
+    }
+  }
+
+  .frame {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tabs {
+    display: flex;
+  }
+
+  .tab {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #333;
+    font: inherit;
+    font-size: rem(15);
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    &:focus-visible {
+      outline: 2px solid #315bb5;
+      outline-offset: -4px;
+    }
+  }
+
+  .panel {
+    flex: 1;
+    display: grid;
+    align-content: start;
+    gap: rem(8);
+    padding: rem(20) rem(18) rem(24);
+    border: 1px solid #c8c8c8;
+    border-radius: rem(6);
+    background: #fff;
+  }
+
+  .line {
+    block-size: rem(8);
+    border-radius: rem(4);
+    background: #e4e4e4;
+    &--short { inline-size: 60%; }
+  }
+
+  // 서류철 탭 — 선택 탭은 본문 테두리를 덮고 한 면으로 이어짐, 나머지는 간격을 두고 한 단 낮게 뒤에 위치
+  .frame--classic {
+    .tabs {
+      align-items: end;
+      gap: rem(4);
+      padding-inline-start: rem(10);
+    }
+    .tab {
+      position: relative;
+      padding: rem(7) rem(18) rem(8);
+      border: 1px solid #c8c8c8;
+      border-bottom: 0;
+      border-radius: rem(8) rem(8) 0 0;
+      background: #e8e8e8;
+      color: #666;
+      &[aria-selected='true'] {
+        z-index: 1;
+        margin-bottom: -1px;
+        padding-block: rem(10) rem(9);
+        border-color: #c8c8c8;
+        background: #fff;
+        color: #222;
+        font-weight: 600;
+      }
+    }
+  }
+
+  // 단순화된 탭 — 도입 데모와 같은 두 칸, 본문과 간격을 두고 분리
+  // 각 탭 항목이 자기 배경에 맞는 보더 컬러와 좌/우 라운드를 직접 가짐
+  .frame--flat {
+    .tabs {
+      align-self: start;
+      margin-bottom: rem(10);
+    }
+    .tab {
+      padding: rem(7) rem(18);
+      border: 1px solid #5f5f5f;
+      background: #5f5f5f;
+      color: #fff;
+
+      &:first-child {
+        border-radius: rem(6) 0 0 rem(6);
+      }
+      &:last-child {
+        border-radius: 0 rem(6) rem(6) 0;
+      }
+
+      &[aria-selected='true'] {
+        border-color: #bcbcbc;
+        background: #fff;
+        color: #333;
+      }
+    }
+  }
+
+  .caption {
+    display: grid;
+    gap: rem(2);
+    padding-inline: rem(5);
+  }
+  .title {
+    color: #222;
+    font-size: rem(14);
+    font-weight: 600;
+  }
+  .note {
+    color: #555;
+    font-size: rem(13);
+    line-height: 1.5;
+  }
+</style>
+
+<script>
+  import '../tablist.js';
+</script>

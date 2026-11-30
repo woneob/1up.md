@@ -1,0 +1,97 @@
+@use '~/styles/variables' as *;
+@use '~/styles/functions' as *;
+
+// 데모 공용 UI
+// - 구성: .controls(옵션) → .stage(미리보기) → .note(설명)
+// - 본문 규칙(.postBody p/ul/li/b) 충돌 방지로 div·span 만 사용
+@mixin demo-box {
+  --accent: #315bb5;
+  --line: #e0e0e0;
+  --muted: #555;
+  display: grid;
+  gap: rem(16);
+  padding: rem(20);
+  border: 1px solid var(--line);
+  border-radius: rem(10);
+  background: #ededed;
+  color: #222;
+  color-scheme: light;
+  font-size: rem(15);
+  text-align: left;
+
+  output { font-variant-numeric: tabular-nums; }
+  [hidden] { display: none !important; }
+
+  .label,
+  .hint { color: var(--muted); font-size: rem(13); }
+  .label { padding-inline-start: rem(2); font-weight: 500; }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(14) rem(24);
+  }
+  .control {
+    display: grid;
+    align-content: start;
+    gap: rem(6);
+    min-width: 0;
+  }
+
+  // 알약형 라디오·체크박스
+  .seg {
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(6);
+    label { position: relative; cursor: pointer; }
+    input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+    .pill {
+      display: flex;
+      align-items: center;
+      gap: rem(4);
+      min-block-size: rem(30);
+      padding: 0 rem(14);
+      border: 1px solid var(--line);
+      border-radius: rem(8);
+      background: #fff;
+      font-size: rem(14);
+    }
+    input:checked + .pill {
+      border-color: var(--accent);
+      background: #f1f5fd;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    input:focus-visible + .pill { outline: 3px solid var(--accent); outline-offset: 2px; }
+  }
+
+  .stage {
+    border: 1px solid var(--line);
+    border-radius: rem(10);
+    background: #fff;
+  }
+
+  .note {
+    padding-inline: rem(2);
+    color: var(--muted);
+    font-size: rem(14);
+    line-height: 1.6;
+  }
+
+  @media (max-width: $bp-mobile) {
+    padding: rem(14);
+  }
+}
+
+// 굵기가 바뀌어도 폭이 흔들리지 않도록 굵은 글자 폭을 미리 확보
+// 사용: <span class="tab-label" data-label="받은 쪽지">받은 쪽지</span>
+@mixin stable-label {
+  display: inline-grid;
+  &::after {
+    content: attr(data-label);
+    block-size: 0;
+    font-weight: 700;
+    visibility: hidden;
+    overflow: hidden;
+  }
+}
