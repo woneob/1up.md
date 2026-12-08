@@ -1,0 +1,690 @@
+---
+// 본문 인라인 데모: text-box-trim × text-box-edge(over / under) × 직접 입력 텍스트 예제.
+// 폰트 메트릭 해부도와 동일한 버튼 단면·빗금 CSS Padding·6개 메트릭 구분선 위에서
+// text-box 값에 따라 텍스트 상자 경계와 높이(px · em)가 어떻게 변하는지 확인한다.
+const trims = ['none', 'trim-start', 'trim-end', 'trim-both'];
+const overs = ['text', 'cap', 'ex'];
+const unders = ['text', 'alphabetic'];
+---
+
+<div class="tbe-demo" data-tbe-demo>
+  <div class="tbe-unsupported" role="note">
+    현재 브라우저는 <code>text-box-trim</code> / <code>text-box-edge</code>를 지원하지 않아 경계 변화가 반영되지 않는다.
+  </div>
+
+  <div class="tbe-controls">
+    <div class="tbe-group">
+      <span class="tbe-label tbe-label--mono">text-box-trim</span>
+      <div class="tbe-pills" role="group" aria-label="text-box-trim 값">
+        {
+          trims.map((val) => (
+            <button
+              type="button"
+              class="tbe-pill"
+              data-tbe-trim={val}
+              aria-pressed={String(val === 'trim-both')}
+            >
+              {val}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="tbe-group" data-tbe-edge-group>
+      <span class="tbe-label tbe-label--mono">text-box-edge</span>
+      <div class="tbe-edge-row">
+        <div class="tbe-pills" role="group" aria-label="text-box-edge 윗변 기준">
+          {
+            overs.map((val) => (
+              <button
+                type="button"
+                class="tbe-pill"
+                data-tbe-over={val}
+                aria-pressed={String(val === 'cap')}
+              >
+                {val}
+              </button>
+            ))
+          }
+        </div>
+        <span class="tbe-sep" aria-hidden="true" />
+        <div class="tbe-pills" role="group" aria-label="text-box-edge 아랫변 기준">
+          {
+            unders.map((val) => (
+              <button
+                type="button"
+                class="tbe-pill"
+                data-tbe-under={val}
+                aria-pressed={String(val === 'alphabetic')}
+              >
+                {val}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="tbe-group">
+      <label class="tbe-label" for="tbe-sample-input">텍스트</label>
+      <input
+        id="tbe-sample-input"
+        type="text"
+        class="tbe-input"
+        value="Button"
+        maxlength="24"
+        placeholder="텍스트를 입력해 보세요"
+        autocomplete="off"
+        spellcheck="false"
+        data-tbe-input
+      />
+    </div>
+  </div>
+
+  <div class="tbe-stage">
+    <div
+      class="tbe-button"
+      data-tbe-box
+      style="--lh: 1.5; --asc: 0.952; --cap: 0.707; --x: 0.53; --desc: 0.24; --ko-top: 0.8; --base-y: 0.707;"
+    >
+      <div class="tbe-pad tbe-pad--top" aria-hidden="true">
+        <span>CSS Padding</span>
+      </div>
+
+      <div class="tbe-specimen-wrap">
+        <span
+          class="tbe-specimen"
+          data-tbe-specimen
+          style="text-box-trim: trim-both; text-box-edge: cap alphabetic;"
+        >
+          Button
+        </span>
+
+        <div class="tbe-guides" aria-hidden="true">
+          <span class="tbe-rule tbe-rule--asc"><b>Ascent</b></span>
+          <span class="tbe-rule tbe-rule--ko"><b>한글 윗선</b></span>
+          <span class="tbe-rule tbe-rule--cap"><b>Cap Height</b></span>
+          <span class="tbe-rule tbe-rule--x"><b>X-height</b></span>
+          <span class="tbe-rule tbe-rule--base"><b>Baseline</b></span>
+          <span class="tbe-rule tbe-rule--desc"><b>Descent</b></span>
+        </div>
+      </div>
+
+      <div class="tbe-pad tbe-pad--bottom" aria-hidden="true">
+        <span>CSS Padding</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tbe-readout">
+    <code data-tbe-code>text-box: trim-both cap alphabetic;</code>
+    <span class="tbe-metrics" data-tbe-height aria-live="polite" />
+  </div>
+</div>
+
+<style lang="scss">
+  .tbe-demo {
+    display: grid;
+    gap: rem(14);
+    margin: rem(24) 0;
+    padding: rem(20);
+    border: 1px solid #e3e3e3;
+    border-radius: rem(10);
+    background: #f9f9f9;
+    color: #222;
+    color-scheme: light;
+
+    @media (max-width: $bp-mobile) {
+      padding: rem(16) rem(14);
+    }
+  }
+
+  .tbe-unsupported {
+    display: none;
+    margin: 0;
+    padding: rem(10) rem(12);
+    border: 1px solid #f5c2c7;
+    border-radius: rem(6);
+    background: #fff5f5;
+    color: #9f1239;
+    font-size: rem(13);
+    line-height: 1.5;
+
+    code {
+      border: 0;
+      padding: 0 rem(4);
+      background: rgba(159, 18, 57, 0.08);
+    }
+  }
+
+  @supports not (text-box-trim: trim-both) {
+    .tbe-unsupported {
+      display: block;
+    }
+  }
+
+  .tbe-controls {
+    display: grid;
+    gap: rem(10);
+  }
+
+  .tbe-group {
+    display: grid;
+    grid-template-columns: rem(118) 1fr;
+    align-items: center;
+    gap: rem(6) rem(12);
+    transition: opacity 0.15s ease;
+
+    &.is-disabled {
+      opacity: 0.42;
+    }
+
+    @media (max-width: $bp-mobile) {
+      grid-template-columns: 1fr;
+      gap: rem(4);
+    }
+  }
+
+  .tbe-label {
+    font-size: rem(12.5);
+    font-weight: 600;
+    color: #555;
+
+    &--mono {
+      font-family: 'Jetendard', ui-monospace, monospace;
+      font-weight: 400;
+      color: #333;
+    }
+  }
+
+  .tbe-edge-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: rem(6) rem(10);
+  }
+
+  .tbe-sep {
+    width: 1px;
+    height: rem(18);
+    background: #94a3b8;
+    flex-shrink: 0;
+  }
+
+  .tbe-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(6);
+  }
+
+  .tbe-pill {
+    padding: rem(4) rem(10);
+    border: 1px solid #d4d4d8;
+    border-radius: rem(6);
+    background: #fff;
+    color: #333;
+    font: inherit;
+    font-size: rem(12.5);
+    cursor: pointer;
+
+    &[aria-pressed='true'] {
+      border-color: #2563eb;
+      background: #2563eb;
+      color: #fff;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+
+      &[aria-pressed='true'] {
+        border-color: #cbd5e1;
+        background: #94a3b8;
+        color: #fff;
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }
+  }
+
+  .tbe-input {
+    width: 100%;
+    max-width: rem(240);
+    padding: rem(5) rem(10);
+    border: 1px solid #d4d4d8;
+    border-radius: rem(6);
+    background: #fff;
+    color: #111827;
+    font: inherit;
+    font-size: rem(13);
+
+    &:focus-visible {
+      outline: 2px solid #2563eb;
+      outline-offset: 1px;
+      border-color: #2563eb;
+    }
+
+    @media (max-width: $bp-mobile) {
+      max-width: none;
+    }
+  }
+
+  .tbe-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: rem(210);
+    padding: rem(24) rem(16);
+    border: 1px solid #e2e2e2;
+    border-radius: rem(8);
+    background: #fff;
+    overflow-x: auto;
+
+    @media (max-width: $bp-mobile) {
+      min-block-size: rem(170);
+      padding: rem(16) rem(10);
+    }
+  }
+
+  // 폰트 메트릭 해부도(.fa-button)와 동일한 버튼 단면 스타일
+  .tbe-button {
+    --fz: #{rem(72)};
+    --pad-h: #{rem(28)};
+
+    width: 100%;
+    max-width: rem(560);
+    border: 1.5px solid #cbd5e1;
+    border-radius: rem(12);
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+
+    @media (max-width: $bp-mobile) {
+      --fz: #{rem(48)};
+      --pad-h: #{rem(22)};
+      border-radius: rem(10);
+    }
+  }
+
+  .tbe-pad {
+    box-sizing: border-box;
+    position: relative;
+    z-index: 0;
+    display: flex;
+    height: var(--pad-h);
+    padding-inline: rem(10);
+    background: repeating-linear-gradient(
+      -45deg,
+      rgb(37 131 235 / 22%) 0 4px,
+      rgb(37 131 235 / 5%) 4px 8px
+    );
+
+    &--top {
+      align-items: flex-start;
+      padding-top: rem(4);
+      border-bottom: 1px solid rgb(37 131 235 / 38%);
+    }
+
+    &--bottom {
+      align-items: flex-end;
+      padding-bottom: rem(4);
+      border-top: 1px solid rgb(37 131 235 / 38%);
+    }
+
+    span {
+      padding: 0 rem(4);
+      border-radius: rem(3);
+      background: rgba(255, 255, 255, 0.8);
+      font-size: rem(10);
+      font-weight: 600;
+      line-height: 1.25;
+      color: #1d4ed8;
+      white-space: nowrap;
+    }
+
+    @media (max-width: $bp-mobile) {
+      padding-inline: rem(6);
+    }
+  }
+
+  .tbe-specimen-wrap {
+    position: relative;
+    font-size: var(--fz);
+  }
+
+  .tbe-specimen {
+    position: relative;
+    z-index: 1;
+    display: block;
+    box-sizing: border-box;
+    padding-inline: rem(24);
+    text-align: center;
+    font-family: 'Pretendard', sans-serif;
+    font-size: var(--fz);
+    font-weight: 500;
+    line-height: 1.5;
+    color: #111827;
+    // 폰트 메트릭 해부도와 동일한 4단 색상(하프 레딩 연분홍 · 폰트 여백 분홍 · 본체 흰색)
+    background: linear-gradient(
+      to bottom,
+      rgba(225, 29, 72, 0.08) 0,
+      rgba(225, 29, 72, 0.08) calc((var(--base-y) - var(--asc)) * 1em),
+      rgba(225, 29, 72, 0.2) calc((var(--base-y) - var(--asc)) * 1em),
+      rgba(225, 29, 72, 0.2) calc((var(--base-y) - var(--cap)) * 1em),
+      #fff calc((var(--base-y) - var(--cap)) * 1em),
+      #fff calc(var(--base-y) * 1em),
+      rgba(225, 29, 72, 0.2) calc(var(--base-y) * 1em),
+      rgba(225, 29, 72, 0.2) calc((var(--base-y) + var(--desc)) * 1em),
+      rgba(225, 29, 72, 0.08) calc((var(--base-y) + var(--desc)) * 1em),
+      rgba(225, 29, 72, 0.08) 100%
+    );
+    box-shadow:
+      inset 0 1.5px 0 #e11d48,
+      inset 0 -1.5px 0 #e11d48;
+    white-space: nowrap;
+    overflow: visible;
+
+    @media (max-width: $bp-mobile) {
+      padding-inline: rem(16);
+    }
+  }
+
+  .tbe-guides {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .tbe-rule {
+    position: absolute;
+    inset-inline: 0;
+    border-top: 1px dashed currentColor;
+    transition: opacity 0.15s ease;
+
+    &.is-trimmed {
+      opacity: 0.32;
+    }
+
+    b {
+      position: absolute;
+      right: rem(8);
+      top: 0;
+      transform: translateY(-50%);
+      padding: 0 rem(5);
+      border-radius: rem(3);
+      background: rgba(255, 255, 255, 0.92);
+      font-size: rem(10);
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+
+      @media (max-width: $bp-mobile) {
+        right: rem(5);
+        padding: 0 rem(3);
+        font-size: rem(8.5);
+      }
+    }
+
+    &--asc {
+      top: calc((var(--base-y) - var(--asc)) * 1em);
+      color: #be123c;
+
+      b {
+        transform: translateY(-85%);
+      }
+    }
+
+    &--ko {
+      top: calc((var(--base-y) - var(--ko-top)) * 1em);
+      color: #7c3aed;
+
+      b {
+        right: rem(78);
+
+        @media (max-width: $bp-mobile) {
+          right: rem(58);
+        }
+      }
+    }
+
+    &--cap {
+      top: calc((var(--base-y) - var(--cap)) * 1em);
+      color: #e11d48;
+      border-top-style: solid;
+    }
+
+    &--x {
+      top: calc((var(--base-y) - var(--x)) * 1em);
+      color: #d97706;
+
+      @media (max-width: $bp-mobile) {
+        b {
+          right: rem(56);
+        }
+      }
+    }
+
+    &--base {
+      top: calc(var(--base-y) * 1em);
+      color: #059669;
+      border-top-style: solid;
+    }
+
+    &--desc {
+      top: calc((var(--base-y) + var(--desc)) * 1em);
+      color: #be123c;
+
+      b {
+        transform: translateY(-15%);
+      }
+    }
+  }
+
+  .tbe-readout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: rem(8);
+    padding: rem(10) rem(12);
+    border-radius: rem(6);
+    background: #eef2f7;
+
+    code {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: #1e293b;
+      font-size: rem(13);
+      font-weight: 500;
+    }
+  }
+
+  .tbe-metrics {
+    font-size: rem(12.5);
+    color: #444;
+    font-variant-numeric: tabular-nums;
+  }
+</style>
+
+<script>
+  function measureMetrics(el) {
+    const style = getComputedStyle(el);
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+
+    const testSize = 200;
+    ctx.font = `${style.fontWeight} ${testSize}px ${style.fontFamily}`;
+
+    const full = ctx.measureText('Hxg');
+    const capM = ctx.measureText('H');
+    const xM = ctx.measureText('x');
+    const koM = ctx.measureText('한');
+
+    if (
+      typeof full.fontBoundingBoxAscent === 'number' &&
+      typeof full.fontBoundingBoxDescent === 'number' &&
+      full.fontBoundingBoxAscent > 0
+    ) {
+      return {
+        asc: full.fontBoundingBoxAscent / testSize,
+        desc: full.fontBoundingBoxDescent / testSize,
+        cap: capM.actualBoundingBoxAscent / testSize,
+        x: xM.actualBoundingBoxAscent / testSize,
+        koTop: koM.actualBoundingBoxAscent / testSize,
+      };
+    }
+    return null;
+  }
+
+  function bind(root) {
+    if (root.dataset.bound) return;
+    root.dataset.bound = '1';
+
+    const box = root.querySelector('[data-tbe-box]');
+    const specimen = root.querySelector('[data-tbe-specimen]');
+    const codeOut = root.querySelector('[data-tbe-code]');
+    const heightOut = root.querySelector('[data-tbe-height]');
+    const input = root.querySelector('[data-tbe-input]');
+    const edgeGroups = [...root.querySelectorAll('[data-tbe-edge-group]')];
+    const supportsTrim =
+      typeof CSS !== 'undefined' &&
+      typeof CSS.supports === 'function' &&
+      CSS.supports('text-box-trim', 'trim-both');
+
+    const metrics = {
+      lh: 1.5,
+      asc: 0.952,
+      desc: 0.24,
+      cap: 0.707,
+      x: 0.53,
+      koTop: 0.8,
+    };
+
+    const state = {
+      trim: 'trim-both',
+      over: 'cap',
+      under: 'alphabetic',
+      sample: input ? input.value : 'Button',
+    };
+
+    const calcBaseY = () => {
+      const halfLeading = (metrics.lh - metrics.asc - metrics.desc) / 2;
+      const trimsTop =
+        supportsTrim && (state.trim === 'trim-start' || state.trim === 'trim-both');
+      if (!trimsTop) return halfLeading + metrics.asc;
+      if (state.over === 'cap') return metrics.cap;
+      if (state.over === 'ex') return metrics.x;
+      return metrics.asc;
+    };
+
+    const render = () => {
+      const edge = `${state.over} ${state.under}`;
+      const edgeDisabled = state.trim === 'none';
+
+      for (const group of edgeGroups) {
+        group.classList.toggle('is-disabled', edgeDisabled);
+        for (const btn of group.querySelectorAll('button')) {
+          btn.disabled = edgeDisabled;
+        }
+      }
+
+      specimen.textContent = state.sample || '\u00A0';
+      specimen.style.textBoxTrim = state.trim;
+      specimen.style.textBoxEdge = edge;
+      box.style.setProperty('--base-y', calcBaseY().toFixed(4));
+
+      if (state.trim === 'none') {
+        codeOut.textContent = 'text-box-trim: none;';
+      } else if (state.over === 'text' && state.under === 'text') {
+        codeOut.textContent = `text-box: ${state.trim} text;`;
+      } else {
+        codeOut.textContent = `text-box: ${state.trim} ${edge};`;
+      }
+
+      const fontSize = parseFloat(getComputedStyle(specimen).fontSize) || 72;
+      const h = specimen.getBoundingClientRect().height;
+      heightOut.textContent = `상자 높이: ${h.toFixed(1)}px (${(h / fontSize).toFixed(3)}em)`;
+
+      // 텍스트 상자 바깥(잘려 나가 패딩 쪽으로 넘어간) 메트릭 선은 연하게 구분
+      const baseY = calcBaseY();
+      const boxEm = h / fontSize;
+      const eps = 0.015;
+      const lineEm = {
+        asc: baseY - metrics.asc,
+        ko: baseY - metrics.koTop,
+        cap: baseY - metrics.cap,
+        x: baseY - metrics.x,
+        base: baseY,
+        desc: baseY + metrics.desc,
+      };
+      for (const [k, pos] of Object.entries(lineEm)) {
+        const rule = box.querySelector(`.tbe-rule--${k}`);
+        if (rule) {
+          rule.classList.toggle('is-trimmed', pos < -eps || pos > boxEm + eps);
+        }
+      }
+    };
+
+    const syncMetrics = () => {
+      const m = measureMetrics(specimen);
+      if (m) {
+        Object.assign(metrics, m);
+        box.style.setProperty('--asc', m.asc.toFixed(4));
+        box.style.setProperty('--desc', m.desc.toFixed(4));
+        box.style.setProperty('--cap', m.cap.toFixed(4));
+        box.style.setProperty('--x', m.x.toFixed(4));
+        box.style.setProperty('--ko-top', m.koTop.toFixed(4));
+      }
+      render();
+    };
+
+    const bindGroup = (attr, key) => {
+      const buttons = [...root.querySelectorAll(`[data-tbe-${attr}]`)];
+      for (const btn of buttons) {
+        btn.addEventListener('click', () => {
+          state[key] = btn.getAttribute(`data-tbe-${attr}`);
+          for (const b of buttons) {
+            b.setAttribute('aria-pressed', String(b === btn));
+          }
+          render();
+        });
+      }
+    };
+
+    bindGroup('trim', 'trim');
+    bindGroup('over', 'over');
+    bindGroup('under', 'under');
+
+    if (input) {
+      input.addEventListener('input', () => {
+        state.sample = input.value;
+        render();
+      });
+    }
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncMetrics);
+    } else {
+      syncMetrics();
+    }
+    render();
+  }
+
+  function init() {
+    for (const el of document.querySelectorAll('[data-tbe-demo]')) bind(el);
+  }
+
+  if (import.meta.env.PROD) {
+    document.addEventListener('astro:page-load', init);
+  } else if (document.readyState !== 'loading') {
+    init();
+  } else {
+    document.addEventListener('DOMContentLoaded', init);
+  }
+</script>

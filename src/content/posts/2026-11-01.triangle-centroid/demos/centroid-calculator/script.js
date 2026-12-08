@@ -58,6 +58,11 @@ function bind(demo) {
 
   const inputs = [...demo.querySelectorAll('input[data-axis]')];
   const update = () => {
+    for (const input of inputs) {
+      input.style.setProperty('--attr-min', input.min || '0');
+      input.style.setProperty('--attr-max', input.max || '100');
+      input.style.setProperty('--control-value', input.value);
+    }
     const v = Object.fromEntries(inputs.map((i) => [i.dataset.axis, Number(i.value)]));
     render(demo, v.w, v.h);
   };

@@ -1,0 +1,38 @@
+{
+  "windows": {
+    "ko": {
+      "topGap": 13,
+      "bottomGap": 12,
+      "offset": 0.5
+    },
+    "en": {
+      "topGap": 15,
+      "bottomGap": 14,
+      "offset": 0.5
+    }
+  },
+  "android": {
+    "ko": {
+      "topGap": 11.5,
+      "bottomGap": 14,
+      "offset": -1.5
+    },
+    "en": {
+      "topGap": 13.5,
+      "bottomGap": 15,
+      "offset": -1
+    }
+  },
+  "macos": {
+    "ko": {
+      "topGap": 12,
+      "bottomGap": 12,
+      "offset": 0
+    },
+    "en": {
+      "topGap": 14,
+      "bottomGap": 14,
+      "offset": 0
+    }
+  }
+}
