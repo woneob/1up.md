@@ -385,6 +385,7 @@ input[type='range'] {
       img {
         width: 100%;
         height: auto;
+        border-radius: rem(12);
 
         @media (max-width: $bp-mobile) {
           aspect-ratio: 21 / 9;
@@ -665,13 +666,11 @@ button.shareBtn {
 
 #page-posts {
   .postCard--indexed {
-    // 제목·메타는 좌측, 좋아요는 우측에서 제목+메타 두 줄에 세로로 걸침.
-    // 본문요약·태그는 그 아래 전체 폭으로 깔림.
+    // 제목·메타·본문요약·태그를 한 컬럼에 순서대로 배치.
     .cardGrid {
       margin-top: rem(16);
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      column-gap: rem(10);
+      grid-template-columns: minmax(0, 1fr);
       // 요소마다 간격이 달라 균일 row-gap 대신 각 항목의 margin-top으로 개별 제어
       row-gap: 0;
       align-items: start;
@@ -696,20 +695,6 @@ button.shareBtn {
       grid-row: 2;
       margin: 0;
       column-gap: rem(10);
-    }
-
-    // 우측 컬럼에서 제목+메타(1~2행)에 걸쳐 상단 정렬
-    .cardLike {
-      grid-column: 2;
-      grid-row: 1 / span 2;
-      align-self: start;
-      justify-content: flex-end;
-      padding-top: rem(5);
-
-      button {
-        position: relative;
-        z-index: 2;
-      }
     }
 
     .cardMain .postBody {
@@ -1277,6 +1262,86 @@ button.shareBtn {
 
         code {
           font-family: 'Jetendard', monospace;
+        }
+      }
+
+      .relatedPosts {
+        margin-top: rem(40);
+        padding-top: rem(24);
+        border-top: 1px solid #ccc;
+        word-break: keep-all;
+
+        h2 {
+          font-size: rem(24);
+          font-weight: 500;
+          color: #555;
+        }
+
+        ul {
+          margin-top: rem(12);
+          padding: 0;
+          list-style: none;
+        }
+
+        li + li {
+          border-top: 1px solid #eee;
+        }
+
+        a {
+          display: grid;
+          grid-template-columns: rem(106) minmax(0, 1fr);
+          column-gap: rem(20);
+          align-items: start;
+          padding: rem(16) 0;
+          text-decoration: none;
+          color: inherit;
+
+          &:hover .relatedPosts__title {
+            text-decoration: underline;
+            text-underline-offset: rem(3);
+          }
+
+          @media (max-width: $bp-mobile) {
+            grid-template-columns: rem(62) minmax(0, 1fr);
+            column-gap: rem(14);
+          }
+        }
+
+        // <Picture> 는 class 를 <img> 에 부여 — 커버 없을 때의 <span> 도 같은 박스
+        .relatedPosts__thumb {
+          display: block;
+          width: 100%;
+          height: auto;
+          aspect-ratio: 1;
+          object-fit: cover;
+          border-radius: rem(8);
+          background-color: #f1f1f1;
+        }
+
+        .relatedPosts__text {
+          display: grid;
+          gap: rem(4);
+        }
+
+        .relatedPosts__title {
+          font-size: rem(18);
+          font-weight: 500;
+          color: #222;
+        }
+
+        .relatedPosts__desc {
+          display: -webkit-box;
+          -webkit-box-orient: vertical;
+          -webkit-line-clamp: 2;
+          line-clamp: 2;
+          overflow: hidden;
+          font-size: rem(15);
+          color: #666;
+        }
+
+        .relatedPosts__date {
+          font-size: rem(13);
+          color: #999;
         }
       }
     }
