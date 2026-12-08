@@ -203,7 +203,7 @@ trailing slash 없음. [astro.config.mjs](astro.config.mjs) `trailingSlash:'neve
 - **API**: `functions/api/{views,likes}/[slug].js`(단건 GET/POST, likes 는 DELETE 도) + `index.js`(`?slugs=a,b,c` 배치). views POST=원자 +1, likes 는 on/off 토글(`MAX(0,count-1)`).
 - **환경별 표시**(`import.meta.env`): PROD=API 실데이터 / 오류=`N/A` / DEV=API 없이 슬러그 FNV-1a 해시 고정값.
 - **가드**: 조회수는 상세 진입 시만 +1(`localStorage['views:seen:<slug>']`), 좋아요는 상태 복원(`localStorage['likes:liked:<slug>']`). 로그인 없어 브라우저 단위.
-- **컴포넌트**: [ViewCount](src/components/ViewCount.astro)·[LikeButton](src/components/LikeButton.astro). 좋아요는 상세·인덱스 카드 모두 `interactive` 토글(카드는 링크 오버레이 위로 `z-index` 필요). 상세 헤더 `.postHeaderBar` = 메타/태그(좌) ↔ 공유·좋아요(우). 모바일 카드는 날짜·조회수 축약(`::before` + `attr(data-*-short)`, 전환은 CSS 미디어쿼리, 실값은 텍스트노드 유지).
+- **컴포넌트**: [ViewCount](src/components/ViewCount.astro)·[LikeButton](src/components/LikeButton.astro). 좋아요는 상세 페이지에만 `interactive` 토글로 표시(인덱스 카드에는 없음). 상세 헤더 `.postHeaderBar` = 메타/태그(좌) ↔ 공유·좋아요(우). 모바일 카드는 날짜·조회수 축약(`::before` + `attr(data-*-short)`, 전환은 CSS 미디어쿼리, 실값은 텍스트노드 유지).
 - ClientRouter 호환: `astro:page-load` 재실행(dev 는 `DOMContentLoaded` 1회).
 
 ## 공유
