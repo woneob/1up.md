@@ -385,6 +385,7 @@ input[type='range'] {
       img {
         width: 100%;
         height: auto;
+        border-radius: rem(12);
 
         @media (max-width: $bp-mobile) {
           aspect-ratio: 21 / 9;
