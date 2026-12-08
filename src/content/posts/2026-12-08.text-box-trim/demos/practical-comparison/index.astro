@@ -1,0 +1,392 @@
+---
+// 본문 인라인 데모: 실전 UI 3종(배지·태그, 아이콘 + 텍스트 버튼, 이미지 옆 제목 상단 맞춤) 비교.
+---
+
+<div class="pc-demo" data-pc-ui data-guide="true">
+  <div class="pc-toolbar">
+    <label class="pc-check">
+      <input type="checkbox" data-pc-guide checked />
+      텍스트 상자와 기준선 보기
+    </label>
+  </div>
+
+  <div class="pc-ui-grid">
+    <figure class="pc-card">
+      <figcaption class="pc-card-title">배지 / 태그</figcaption>
+      <dl class="pc-pair">
+        <div class="pc-col">
+          <dt class="pc-tag-label">기본값</dt>
+          <dd class="pc-badges">
+            <span class="pc-badge"><span>NEW</span></span>
+            <span class="pc-badge pc-badge--alt"><span>진행중</span></span>
+          </dd>
+        </div>
+        <div class="pc-col">
+          <dt class="pc-tag-label pc-tag-label--on">trim-both cap alphabetic</dt>
+          <dd class="pc-badges pc-badges--trim">
+            <span class="pc-badge"><span>NEW</span></span>
+            <span class="pc-badge pc-badge--alt"><span>진행중</span></span>
+          </dd>
+        </div>
+      </dl>
+    </figure>
+
+    <figure class="pc-card">
+      <figcaption class="pc-card-title">아이콘 + 텍스트 버튼</figcaption>
+      <dl class="pc-pair">
+        <div class="pc-col">
+          <dt class="pc-tag-label">기본값</dt>
+          <dd class="pc-val">
+            <span class="pc-sr-only">Download 버튼 예시</span>
+            <button type="button" class="pc-icon-btn" tabindex="-1" aria-hidden="true" data-pc-sample-btn>
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M8 2.5v7.5m0 0-3-3m3 3 3-3M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="pc-icon-text">Download</span>
+            </button>
+          </dd>
+        </div>
+        <div class="pc-col">
+          <dt class="pc-tag-label pc-tag-label--on">trim-both cap alphabetic</dt>
+          <dd class="pc-val">
+            <span class="pc-sr-only">Download 버튼 예시</span>
+            <button type="button" class="pc-icon-btn pc-icon-btn--trim" tabindex="-1" aria-hidden="true" data-pc-sample-btn>
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M8 2.5v7.5m0 0-3-3m3 3 3-3M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="pc-icon-text">Download</span>
+            </button>
+          </dd>
+        </div>
+      </dl>
+    </figure>
+
+    <figure class="pc-card pc-card--wide">
+      <figcaption class="pc-card-title">이미지 옆 제목 상단 맞춤 (trim-start cap alphabetic)</figcaption>
+      <dl class="pc-pair pc-pair--media">
+        <div class="pc-col">
+          <dt class="pc-tag-label">기본값</dt>
+          <dd class="pc-media">
+            <div class="pc-thumb" aria-hidden="true" />
+            <div class="pc-media-body">
+              <strong class="pc-media-title">Typography Alignment</strong>
+              <p class="pc-media-desc">이미지 윗선보다 제목이 미세하게 내려가 보인다.</p>
+            </div>
+          </dd>
+        </div>
+        <div class="pc-col">
+          <dt class="pc-tag-label pc-tag-label--on">trim-start cap alphabetic</dt>
+          <dd class="pc-media pc-media--trim">
+            <div class="pc-thumb" aria-hidden="true" />
+            <div class="pc-media-body">
+              <strong class="pc-media-title">Typography Alignment</strong>
+              <p class="pc-media-desc">대문자 상단이 이미지 윗선에 곧바로 맞닿는다.</p>
+            </div>
+          </dd>
+        </div>
+      </dl>
+    </figure>
+  </div>
+</div>
+
+<style lang="scss">
+  // Pretendard 글리프에 Noto Sans KR 수준의 메트릭만 덮어씌운 데모 전용 폰트.
+  // OS에 상관없이 모든 브라우저에서 동일한 비대칭을 재현한다.
+  @font-face {
+    font-family: 'DemoTallAscent';
+    font-weight: 400 600;
+    src: url('/fonts/PretendardVariable.subset.woff2') format('woff2');
+    ascent-override: 116%;
+    descent-override: 29%;
+    line-gap-override: 0%;
+  }
+
+  .pc-demo {
+    margin: rem(24) 0;
+    padding: rem(20);
+    border: 1px solid #e3e3e3;
+    border-radius: rem(10);
+    background: #f9f9f9;
+    color: #222;
+    color-scheme: light;
+
+    @media (max-width: $bp-mobile) {
+      padding: rem(16) rem(14);
+    }
+  }
+
+  .pc-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: rem(14);
+  }
+
+  .pc-check {
+    display: inline-flex;
+    align-items: center;
+    gap: rem(6);
+    font-size: rem(13);
+    color: #444;
+    cursor: pointer;
+    user-select: none;
+
+    input {
+      margin: 0;
+      accent-color: #2563eb;
+    }
+  }
+
+  .pc-ui-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: rem(14);
+
+    @media (max-width: $bp-mobile) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .pc-card {
+    margin: 0;
+    padding: rem(16);
+    border: 1px solid #e2e2e2;
+    border-radius: rem(8);
+    background: #fff;
+
+    &--wide {
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: $bp-mobile) {
+      padding: rem(14) rem(12);
+    }
+  }
+
+  .pc-card-title {
+    margin-bottom: rem(12);
+    font-size: rem(13.5);
+    font-weight: 600;
+    color: #222;
+  }
+
+  .pc-pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, rem(134)), 1fr));
+    gap: rem(12) rem(10);
+    margin: 0;
+    padding: 0;
+
+    &--media {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, rem(260)), 1fr));
+      gap: rem(14);
+    }
+  }
+
+  .pc-col {
+    display: grid;
+    justify-items: start;
+    align-content: start;
+    gap: rem(6);
+    min-width: 0;
+  }
+
+  .pc-tag-label {
+    margin: 0;
+    font-size: rem(11.5);
+    font-weight: 600;
+    color: #666;
+
+    &--on {
+      color: #15803d;
+    }
+  }
+
+  .pc-val {
+    position: relative;
+    margin: 0;
+    padding: 0;
+  }
+
+  .pc-sr-only {
+    position: absolute;
+    clip-path: inset(50%);
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    white-space: nowrap;
+  }
+
+  .pc-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(8);
+    margin: 0;
+    padding: 0;
+
+    @media (max-width: $bp-mobile) {
+      gap: rem(6);
+    }
+  }
+
+  .pc-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: rem(8) rem(12);
+    border-radius: rem(999);
+    background: #1e293b;
+    color: #fff;
+    font-size: rem(13);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+
+    &--alt {
+      background: #e0f2fe;
+      color: #0369a1;
+      letter-spacing: 0;
+    }
+  }
+
+  .pc-badges--trim .pc-badge > span {
+    text-box: trim-both cap alphabetic;
+  }
+
+  .pc-icon-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: rem(7);
+    margin: 0;
+    padding: rem(10) rem(16);
+    border: 1px solid #cbd5e1;
+    border-radius: rem(8);
+    background: #f8fafc;
+    color: #111827;
+    font-family: 'DemoTallAscent', sans-serif;
+    font-size: rem(16);
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+
+    @media (max-width: $bp-mobile) {
+      padding: rem(10) rem(13);
+    }
+
+    &:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    &:active {
+      background: #e2e8f0;
+      border-color: #94a3b8;
+    }
+
+    svg {
+      width: rem(16);
+      height: rem(16);
+      color: #2563eb;
+      flex-shrink: 0;
+    }
+  }
+
+  .pc-icon-btn--trim .pc-icon-text {
+    text-box: trim-both cap alphabetic;
+  }
+
+  .pc-media {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: rem(12);
+    width: 100%;
+    margin: 0;
+    padding: rem(10);
+    border-radius: rem(6);
+    background: #f8fafc;
+  }
+
+  .pc-thumb {
+    width: rem(54);
+    height: rem(54);
+    flex-shrink: 0;
+    border-radius: rem(6);
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  }
+
+  .pc-media-body {
+    display: grid;
+    gap: rem(6);
+    min-width: 0;
+  }
+
+  .pc-media-title {
+    display: block;
+    font-size: rem(18);
+    font-weight: 700;
+    line-height: 1.4;
+    color: #111827;
+  }
+
+  .pc-media--trim .pc-media-title {
+    text-box: trim-start cap alphabetic;
+  }
+
+  .pc-media-desc {
+    margin: 0 !important;
+    font-size: rem(12.5);
+    line-height: 1.45;
+    letter-spacing: 0 !important;
+    color: #555;
+  }
+
+  .pc-demo[data-guide='true'] {
+    .pc-badge > span,
+    .pc-icon-text,
+    .pc-media-title {
+      outline: 1px dashed rgba(225, 29, 72, 0.7);
+      background: rgba(225, 29, 72, 0.12);
+    }
+
+    .pc-media::before {
+      content: '';
+      position: absolute;
+      inset-inline: rem(6);
+      top: rem(10);
+      border-top: 1px dashed rgba(37, 99, 235, 0.8);
+      pointer-events: none;
+    }
+  }
+</style>
+
+<script>
+  function bind(root) {
+    if (root.dataset.bound) return;
+    root.dataset.bound = '1';
+
+    const guide = root.querySelector('[data-pc-guide]');
+    guide.addEventListener('change', () => {
+      root.dataset.guide = String(guide.checked);
+    });
+
+    // 시각 전용 예시 버튼: 마우스 클릭 피드백은 유지하되 aria-hidden 요소로 포커스가 진입하지 않게 방지
+    for (const btn of root.querySelectorAll('[data-pc-sample-btn]')) {
+      btn.addEventListener('mousedown', (e) => e.preventDefault());
+    }
+  }
+
+  function init() {
+    for (const el of document.querySelectorAll('[data-pc-ui]')) bind(el);
+  }
+
+  if (import.meta.env.PROD) {
+    document.addEventListener('astro:page-load', init);
+  } else if (document.readyState !== 'loading') {
+    init();
+  } else {
+    document.addEventListener('DOMContentLoaded', init);
+  }
+</script>

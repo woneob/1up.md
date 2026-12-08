@@ -1,0 +1,432 @@
+---
+// 본문 인라인 데모: 여러 줄 텍스트에 text-box: trim-both cap alphabetic 적용 시
+// 첫 줄 위와 마지막 줄 아래 여백만 잘려 나가고 줄 사이 line-height 간격은 그대로 유지됨을 비교한다.
+---
+
+<div class="mlt-demo" data-mlt-demo>
+  <div class="mlt-unsupported" role="note">
+    현재 브라우저는 <code>text-box-trim</code> / <code>text-box-edge</code>를 지원하지 않아 잘림 변화가 반영되지 않는다.
+  </div>
+
+  <div class="mlt-toolbar">
+    <label class="mlt-control" for="mlt-lh-range">
+      <span class="mlt-control-name">line-height</span>
+      <input
+        id="mlt-lh-range"
+        type="range"
+        min="1.2"
+        max="2.2"
+        step="0.1"
+        value="1.7"
+        data-mlt-lh
+      />
+      <output class="mlt-control-val" for="mlt-lh-range" data-mlt-lh-val>1.7</output>
+    </label>
+  </div>
+
+  <dl
+    class="mlt-grid"
+    data-mlt-grid
+    style="--lh: 1.7; --asc: 0.952; --cap: 0.707; --desc: 0.24; --b0-default: 1.206; --b0-trim: 0.707;"
+  >
+    <div class="mlt-card">
+      <dt class="mlt-label">기본값</dt>
+      <dd class="mlt-body">
+        <div class="mlt-box">
+          <div class="mlt-pad mlt-pad--top" aria-hidden="true"><span>CSS Padding</span></div>
+          <p class="mlt-text mlt-text--default" data-mlt-default>
+            CSS text-box는 첫 줄 위와<br />
+            마지막 줄 아래만 잘라낸다.<br />
+            줄 사이 간격은 유지된다.
+          </p>
+          <div class="mlt-pad mlt-pad--bottom" aria-hidden="true"><span>CSS Padding</span></div>
+        </div>
+        <p class="mlt-metrics" data-mlt-out-default>상자 높이: 91.8px, 한 줄 높이: 30.6px</p>
+      </dd>
+    </div>
+
+    <div class="mlt-card">
+      <dt class="mlt-label mlt-label--on">trim-both cap alphabetic</dt>
+      <dd class="mlt-body">
+        <div class="mlt-box">
+          <div class="mlt-pad mlt-pad--top" aria-hidden="true"><span>CSS Padding</span></div>
+          <p class="mlt-text mlt-text--trim" data-mlt-trim>
+            CSS text-box는 첫 줄 위와<br />
+            마지막 줄 아래만 잘라낸다.<br />
+            줄 사이 간격은 유지된다.
+          </p>
+          <div class="mlt-pad mlt-pad--bottom" aria-hidden="true"><span>CSS Padding</span></div>
+        </div>
+        <p class="mlt-metrics" data-mlt-out-trim>상자 높이: 73.9px, 한 줄 높이: 30.6px</p>
+      </dd>
+    </div>
+  </dl>
+
+  <div class="mlt-legend" aria-hidden="true">
+    <span><i class="mlt-swatch mlt-swatch--pad" />CSS 패딩</span>
+    <span><i class="mlt-swatch mlt-swatch--trim" />첫 줄 위, 마지막 줄 아래 여백 (잘림)</span>
+    <span><i class="mlt-swatch mlt-swatch--gap" />줄 사이 여백 (유지)</span>
+  </div>
+</div>
+
+<style lang="scss">
+  .mlt-demo {
+    display: grid;
+    gap: rem(14);
+    margin: rem(24) 0;
+    padding: rem(20);
+    border: 1px solid #e3e3e3;
+    border-radius: rem(10);
+    background: #f9f9f9;
+    color: #222;
+    color-scheme: light;
+
+    @media (max-width: $bp-mobile) {
+      padding: rem(16) rem(14);
+    }
+  }
+
+  .mlt-unsupported {
+    display: none;
+    margin: 0;
+    padding: rem(10) rem(12);
+    border: 1px solid #f5c2c7;
+    border-radius: rem(6);
+    background: #fff5f5;
+    color: #9f1239;
+    font-size: rem(13);
+    line-height: 1.5;
+
+    code {
+      border: 0;
+      padding: 0 rem(4);
+      background: rgba(159, 18, 57, 0.08);
+    }
+  }
+
+  @supports not (text-box-trim: trim-both) {
+    .mlt-unsupported {
+      display: block;
+    }
+  }
+
+  .mlt-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .mlt-control {
+    display: inline-flex;
+    align-items: center;
+    gap: rem(10);
+    font-size: rem(13);
+    color: #444;
+
+    input[type='range'] {
+      width: rem(136);
+    }
+  }
+
+  .mlt-control-name {
+    font-family: 'Jetendard', ui-monospace, monospace;
+    font-size: rem(12.5);
+    font-weight: 400;
+    color: #222;
+  }
+
+  .mlt-control-val {
+    min-width: rem(26);
+    text-align: right;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: #111827;
+  }
+
+  .mlt-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: rem(14);
+    align-items: start;
+    margin: 0;
+    padding: 0;
+
+    @media (max-width: $bp-mobile) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .mlt-card {
+    display: grid;
+    gap: rem(8);
+    padding: rem(14);
+    border: 1px solid #e2e2e2;
+    border-radius: rem(8);
+    background: #fff;
+    min-width: 0;
+  }
+
+  .mlt-label {
+    margin: 0;
+    font-size: rem(12);
+    font-weight: 600;
+    color: #666;
+    line-height: 1.4;
+
+    &--on {
+      color: #15803d;
+    }
+  }
+
+  .mlt-body {
+    display: grid;
+    gap: rem(8);
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+  }
+
+  .mlt-box {
+    border: 1px solid #cbd5e1;
+    border-radius: rem(8);
+    background: #fff;
+    overflow: hidden;
+  }
+
+  .mlt-pad {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    height: rem(20);
+    padding-inline: rem(10);
+    background: repeating-linear-gradient(
+      -45deg,
+      rgb(37 131 235 / 22%) 0 4px,
+      rgb(37 131 235 / 5%) 4px 8px
+    );
+
+    &--top {
+      border-bottom: 1px solid rgb(37 131 235 / 38%);
+    }
+
+    &--bottom {
+      border-top: 1px solid rgb(37 131 235 / 38%);
+    }
+
+    span {
+      padding: 0 rem(3);
+      border-radius: rem(2);
+      background: rgba(255, 255, 255, 0.8);
+      font-size: rem(9.5);
+      font-weight: 600;
+      line-height: 1.2;
+      color: #1d4ed8;
+      white-space: nowrap;
+    }
+  }
+
+  .mlt-text {
+    --b0: var(--b0-default);
+
+    margin: 0 !important;
+    padding-inline: rem(14);
+    text-align: left;
+    font-family: 'Pretendard', sans-serif;
+    font-size: rem(18);
+    font-weight: 500;
+    line-height: var(--lh);
+    letter-spacing: -0.01em !important;
+    color: #111827;
+    white-space: nowrap;
+    // 첫 줄 위·마지막 줄 아래 여백(분홍), 3줄 본체(흰색), 줄 사이 간격(초록)
+    background: linear-gradient(
+      to bottom,
+      rgba(225, 29, 72, 0.22) 0,
+      rgba(225, 29, 72, 0.22) calc((var(--b0) - var(--cap)) * 1em),
+      #fff calc((var(--b0) - var(--cap)) * 1em),
+      #fff calc(var(--b0) * 1em),
+      rgba(5, 150, 105, 0.16) calc(var(--b0) * 1em),
+      rgba(5, 150, 105, 0.16) calc((var(--b0) + var(--lh) - var(--cap)) * 1em),
+      #fff calc((var(--b0) + var(--lh) - var(--cap)) * 1em),
+      #fff calc((var(--b0) + var(--lh)) * 1em),
+      rgba(5, 150, 105, 0.16) calc((var(--b0) + var(--lh)) * 1em),
+      rgba(5, 150, 105, 0.16) calc((var(--b0) + 2 * var(--lh) - var(--cap)) * 1em),
+      #fff calc((var(--b0) + 2 * var(--lh) - var(--cap)) * 1em),
+      #fff calc((var(--b0) + 2 * var(--lh)) * 1em),
+      rgba(225, 29, 72, 0.22) calc((var(--b0) + 2 * var(--lh)) * 1em),
+      rgba(225, 29, 72, 0.22) 100%
+    );
+    box-shadow:
+      inset 0 1.5px 0 #e11d48,
+      inset 0 -1.5px 0 #e11d48;
+
+    @media (max-width: $bp-mobile) {
+      font-size: rem(17);
+      padding-inline: rem(12);
+    }
+  }
+
+  .mlt-text--trim {
+    --b0: var(--b0-trim);
+    text-box: trim-both cap alphabetic;
+  }
+
+  .mlt-metrics {
+    margin: 0 !important;
+    font-size: rem(12);
+    line-height: 1.4;
+    letter-spacing: 0 !important;
+    color: #555;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mlt-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: rem(6) rem(16);
+    font-size: rem(12);
+    color: #555;
+
+    span {
+      display: inline-flex;
+      align-items: center;
+      gap: rem(6);
+    }
+  }
+
+  .mlt-swatch {
+    display: inline-block;
+    width: rem(12);
+    height: rem(12);
+    border-radius: rem(2);
+
+    &--pad {
+      border: 1px solid rgb(37 131 235 / 45%);
+      background: repeating-linear-gradient(
+        -45deg,
+        rgb(37 131 235 / 22%) 0 3px,
+        #fff 3px 6px
+      );
+    }
+
+    &--trim {
+      border: 1px solid rgba(225, 29, 72, 0.5);
+      background: rgba(225, 29, 72, 0.22);
+    }
+
+    &--gap {
+      border: 1px solid rgba(5, 150, 105, 0.45);
+      background: rgba(5, 150, 105, 0.16);
+    }
+  }
+</style>
+
+<script>
+  function measureMetrics(el) {
+    const style = getComputedStyle(el);
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+
+    const testSize = 200;
+    ctx.font = `${style.fontWeight} ${testSize}px ${style.fontFamily}`;
+
+    const full = ctx.measureText('Hxg');
+    const capM = ctx.measureText('H');
+
+    if (
+      typeof full.fontBoundingBoxAscent === 'number' &&
+      typeof full.fontBoundingBoxDescent === 'number' &&
+      full.fontBoundingBoxAscent > 0
+    ) {
+      return {
+        asc: full.fontBoundingBoxAscent / testSize,
+        desc: full.fontBoundingBoxDescent / testSize,
+        cap: capM.actualBoundingBoxAscent / testSize,
+      };
+    }
+    return null;
+  }
+
+  function bind(root) {
+    if (root.dataset.bound) return;
+    root.dataset.bound = '1';
+
+    const grid = root.querySelector('[data-mlt-grid]');
+    const range = root.querySelector('[data-mlt-lh]');
+    const lhVal = root.querySelector('[data-mlt-lh-val]');
+    const defaultEl = root.querySelector('[data-mlt-default]');
+    const trimEl = root.querySelector('[data-mlt-trim]');
+    const outDefault = root.querySelector('[data-mlt-out-default]');
+    const outTrim = root.querySelector('[data-mlt-out-trim]');
+    if (!grid || !range || !defaultEl || !trimEl) return;
+
+    const supportsTrim =
+      typeof CSS !== 'undefined' &&
+      typeof CSS.supports === 'function' &&
+      CSS.supports('text-box-trim', 'trim-both');
+
+    const metrics = { asc: 0.952, desc: 0.24, cap: 0.707 };
+
+    const render = () => {
+      range.style.setProperty('--attr-min', range.min || '0');
+      range.style.setProperty('--attr-max', range.max || '100');
+      range.style.setProperty('--control-value', range.value);
+
+      const lh = parseFloat(range.value) || 1.7;
+      const halfLeading = (lh - metrics.asc - metrics.desc) / 2;
+      const b0Default = halfLeading + metrics.asc;
+      const b0Trim = supportsTrim ? metrics.cap : b0Default;
+
+      grid.style.setProperty('--lh', lh.toFixed(1));
+      grid.style.setProperty('--b0-default', b0Default.toFixed(4));
+      grid.style.setProperty('--b0-trim', b0Trim.toFixed(4));
+      if (lhVal) lhVal.textContent = lh.toFixed(1);
+
+      const fz = parseFloat(getComputedStyle(defaultEl).fontSize) || 18;
+      const lineStep = lh * fz;
+      const hDefault = defaultEl.getBoundingClientRect().height;
+      const hTrim = trimEl.getBoundingClientRect().height;
+
+      if (outDefault) {
+        outDefault.textContent = `상자 높이: ${hDefault.toFixed(1)}px, 한 줄 높이: ${lineStep.toFixed(1)}px`;
+      }
+      if (outTrim) {
+        outTrim.textContent = `상자 높이: ${hTrim.toFixed(1)}px, 한 줄 높이: ${lineStep.toFixed(1)}px`;
+      }
+    };
+
+    const syncMetrics = () => {
+      const m = measureMetrics(defaultEl);
+      if (m) {
+        Object.assign(metrics, m);
+        grid.style.setProperty('--asc', m.asc.toFixed(4));
+        grid.style.setProperty('--desc', m.desc.toFixed(4));
+        grid.style.setProperty('--cap', m.cap.toFixed(4));
+      }
+      render();
+    };
+
+    range.addEventListener('input', render);
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncMetrics);
+    } else {
+      syncMetrics();
+    }
+    render();
+  }
+
+  function init() {
+    for (const el of document.querySelectorAll('[data-mlt-demo]')) bind(el);
+  }
+
+  if (import.meta.env.PROD) {
+    document.addEventListener('astro:page-load', init);
+  } else if (document.readyState !== 'loading') {
+    init();
+  } else {
+    document.addEventListener('DOMContentLoaded', init);
+  }
+</script>
