@@ -61,6 +61,10 @@ posts/2025-11-24.bulkhead-pattern/
 - readingTime: MDX 는 `rawContent()` 미export → `?raw` 글로브로 재로드해 계산.
 - Content Collections 미사용(`getCollection()`·`astro:content` 배제). RSS 는 프론트매터 직접 읽어 수동 XML(`@astrojs/rss` 는 Astro 6/Zod 4 비호환으로 제거).
 
+### 관련 포스트
+
+[RelatedPosts](src/components/RelatedPosts.astro)가 상세 `.postContent` 끝(참고 링크 뒤)에 최대 3개 렌더. 선정은 [posts.js](src/utils/posts.js) `getRelatedPosts()` — 공유 태그 수 내림차순, 동점은 최신순, 공유 태그 0 이면 제외(없으면 섹션 미출력). `data-pagefind-ignore` 로 검색 제외.
+
 ### 비공개 발행 — `unlisted`
 
 `unlisted: true` → 발행되지만 모든 연결점 제외, URL 직접 입력 시만 열람.

@@ -1264,6 +1264,86 @@ button.shareBtn {
           font-family: 'Jetendard', monospace;
         }
       }
+
+      .relatedPosts {
+        margin-top: rem(40);
+        padding-top: rem(24);
+        border-top: 1px solid #ccc;
+        word-break: keep-all;
+
+        h2 {
+          font-size: rem(24);
+          font-weight: 500;
+          color: #555;
+        }
+
+        ul {
+          margin-top: rem(12);
+          padding: 0;
+          list-style: none;
+        }
+
+        li + li {
+          border-top: 1px solid #eee;
+        }
+
+        a {
+          display: grid;
+          grid-template-columns: rem(106) minmax(0, 1fr);
+          column-gap: rem(20);
+          align-items: start;
+          padding: rem(16) 0;
+          text-decoration: none;
+          color: inherit;
+
+          &:hover .relatedPosts__title {
+            text-decoration: underline;
+            text-underline-offset: rem(3);
+          }
+
+          @media (max-width: $bp-mobile) {
+            grid-template-columns: rem(62) minmax(0, 1fr);
+            column-gap: rem(14);
+          }
+        }
+
+        // <Picture> 는 class 를 <img> 에 부여 — 커버 없을 때의 <span> 도 같은 박스
+        .relatedPosts__thumb {
+          display: block;
+          width: 100%;
+          height: auto;
+          aspect-ratio: 1;
+          object-fit: cover;
+          border-radius: rem(8);
+          background-color: #f1f1f1;
+        }
+
+        .relatedPosts__text {
+          display: grid;
+          gap: rem(4);
+        }
+
+        .relatedPosts__title {
+          font-size: rem(18);
+          font-weight: 500;
+          color: #222;
+        }
+
+        .relatedPosts__desc {
+          display: -webkit-box;
+          -webkit-box-orient: vertical;
+          -webkit-line-clamp: 2;
+          line-clamp: 2;
+          overflow: hidden;
+          font-size: rem(15);
+          color: #666;
+        }
+
+        .relatedPosts__date {
+          font-size: rem(13);
+          color: #999;
+        }
+      }
     }
   }
 }

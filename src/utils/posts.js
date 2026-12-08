@@ -70,6 +70,24 @@ export function getAllPosts({ includeUnlisted = false } = {}) {
   return includeUnlisted ? posts : posts.filter(post => !post.frontmatter.unlisted);
 }
 
+// 관련 포스트 — 공유 태그 수 내림차순, 동점은 최신순(getAllPosts 정렬 유지 — sort 는 안정 정렬).
+// 공유 태그가 하나도 없는 포스트는 제외. unlisted 는 getAllPosts() 가 이미 제외.
+export function getRelatedPosts(post, limit = 3) {
+  const tags = new Set(post.frontmatter.tags ?? []);
+  if (tags.size === 0) return [];
+
+  return getAllPosts()
+    .filter(other => other.slug !== post.slug)
+    .map(other => ({
+      post: other,
+      score: (other.frontmatter.tags ?? []).filter(tag => tags.has(tag)).length,
+    }))
+    .filter(({ score }) => score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit)
+    .map(({ post }) => post);
+}
+
 // 직접 URL 접근용 — unlisted 무관하게 슬러그로 조회 (상세는 항상 열람 가능).
 export function getPostBySlug(slug) {
   return loadPosts().find(post => post.slug === slug) ?? null;

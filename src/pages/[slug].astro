@@ -4,6 +4,7 @@ import DefaultLayout from '~/layouts/DefaultLayout.astro';
 import PostMeta from '~/components/PostMeta.astro';
 import PostTags from '~/components/PostTags.astro';
 import PostReferences from '~/components/PostReferences.astro';
+import RelatedPosts from '~/components/RelatedPosts.astro';
 import LikeButton from '~/components/LikeButton.astro';
 import ShareButton from '~/components/ShareButton.astro';
 import ImageLightbox from '~/components/ImageLightbox.astro';
@@ -88,6 +89,7 @@ const og = {
         <Content />
       </div>
       <PostReferences {references} />
+      <RelatedPosts {post} />
     </div>
   </article>
   <ImageLightbox />

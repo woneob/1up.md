@@ -1,0 +1,49 @@
+---
+// 상세 본문 하단 관련 포스트 — 선정 기준은 getRelatedPosts()(공유 태그 수 → 최신순).
+import { Picture } from 'astro:assets';
+import { getRelatedPosts } from '~/utils/posts.js';
+import { formatDate } from '~/utils/formatDate';
+
+const { post } = Astro.props;
+const related = getRelatedPosts(post);
+---
+
+{related.length > 0 && (
+  <aside class="relatedPosts" aria-labelledby="relatedPostsTitle" data-pagefind-ignore>
+    <h2 id="relatedPostsTitle">관련 포스트</h2>
+    <ul>
+      {related.map(({ slug, frontmatter, cover }) => (
+        <li>
+          <a href={`/${slug}`}>
+            {/* 제목이 바로 옆에 있어 썸네일은 장식 → alt="". 커버 없으면 빈 박스로 정렬 유지. */}
+            {cover ? (
+              <Picture
+                src={cover}
+                width={106}
+                height={106}
+                alt=""
+                class="relatedPosts__thumb"
+                formats={['avif']}
+                fallbackFormat="webp"
+                fit="cover"
+                widths={[106, 212]}
+                sizes="106px"
+                loading="lazy"
+                data-no-zoom
+              />
+            ) : (
+              <span class="relatedPosts__thumb" aria-hidden="true" />
+            )}
+            <span class="relatedPosts__text">
+              <span class="relatedPosts__title">{frontmatter.title.replace(/\s*\n\s*/g, ' ')}</span>
+              {frontmatter.description && (
+                <span class="relatedPosts__desc">{frontmatter.description}</span>
+              )}
+              <time class="relatedPosts__date" datetime={frontmatter.pubDate}>{formatDate(frontmatter.pubDate)}</time>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </aside>
+)}
