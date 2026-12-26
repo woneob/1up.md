@@ -1,0 +1,111 @@
+---
+// 본문 인라인 시각 자료: 일상 속 스마트폰 환경적 제약 3가지(한 손 조작, 직사광선, 엘리베이터 네트워크 단절)
+import { Image } from 'astro:assets';
+import oneHandedCold from './one-handed-cold.webp';
+import sunlightGlare from './sunlight-glare.webp';
+import elevatorOffline from './elevator-offline.webp';
+
+const scenes = [
+  {
+    image: oneHandedCold,
+    title: '추운 날 한 손 조작',
+    note: '한 손을 주머니에 넣은 채 엄지로 좁은 화면을 누르는 상황',
+    alt: '눈 내리는 겨울 길에서 한 손을 코트 주머니에 넣고 다른 한 손으로 스마트폰을 조작하는 사람',
+  },
+  {
+    image: sunlightGlare,
+    title: '한낮의 직사광선',
+    note: '강한 햇빛이 화면에 반사되어 명도 대비가 급격히 떨어진 상황',
+    alt: '한낮의 강한 햇빛을 손으로 가리며 반사로 희미해진 스마트폰 화면을 들여다보는 사람',
+  },
+  {
+    image: elevatorOffline,
+    title: '엘리베이터 네트워크 단절',
+    note: '신호가 끊겨 이미지가 내려오지 않고 텍스트만 남는 상황',
+    alt: '통신 연결이 끊긴 아이콘 아래 엘리베이터 안에서 스마트폰 화면을 보고 있는 사람',
+  },
+];
+---
+
+<div class="ec-demo" role="group" aria-label="일상에서 마주치는 세 가지 스마트폰 환경적 제약 상황">
+  {scenes.map((scene) => (
+    <figure class="fig">
+      <Image
+        class="scene-img"
+        src={scene.image}
+        alt={scene.alt}
+        widths={[480, scene.image.width]}
+        sizes="(max-width: 600px) 33vw, 250px"
+        data-zoom-src={scene.image.src}
+      />
+      <figcaption class="caption">
+        <span class="title">{scene.title}</span>
+        <span class="note">{scene.note}</span>
+      </figcaption>
+    </figure>
+  ))}
+</div>
+
+<style lang="scss">
+  .ec-demo {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    margin: rem(24) 0 rem(32);
+  }
+
+  .fig {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: rem(10);
+    margin: 0;
+    min-width: 0;
+  }
+
+  .scene-img {
+    display: block;
+    margin: 0;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+
+    @media (max-width: $bp-mobile) {
+      aspect-ratio: 1 / 1.4;
+    }
+  }
+
+  .caption {
+    display: grid;
+    align-content: start;
+    gap: rem(3);
+    padding-inline-end: rem(12);
+    margin: 0;
+    text-align: left;
+
+    .fig:last-child & {
+      padding-inline-end: 0;
+    }
+
+    @media (max-width: $bp-mobile) {
+      padding-inline-end: rem(8);
+
+      .fig:last-child & {
+        padding-inline-end: 0;
+      }
+    }
+  }
+
+  .title {
+    color: #222;
+    font-size: rem(14);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .note {
+    color: #555;
+    font-size: rem(13);
+    line-height: 1.5;
+  }
+</style>

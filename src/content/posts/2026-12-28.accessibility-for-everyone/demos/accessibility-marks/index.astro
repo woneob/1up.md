@@ -1,0 +1,144 @@
+---
+// 본문 인라인 시각 자료: 한국 웹 접근성 인증(WA), 한국 모바일 접근성 인증(MA), 과거 국내 웹 접근성 인증(WAU), 홍콩 디지털 접근성 인증(DARS) 비교
+import waMark from './wa-mark.png';
+import maMark from './ma-mark.png';
+import wauMark from './wau-mark.png';
+import hkDars from './hk-dars.png';
+---
+
+<div class="am-demo" role="group" aria-label="장애인 픽토그램을 사용한 네 가지 웹과 디지털 접근성 인증 마크">
+  <figure class="fig">
+    <div class="frame">
+      <img
+        class="mark-img"
+        src={waMark.src}
+        width={waMark.width}
+        height={waMark.height}
+        alt="초록색 타원 안에 WA 글자와 휠체어에 앉아 노트북을 사용하는 사람이 그려진 과학기술정보통신부 웹 접근성 품질인증 마크"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <figcaption class="caption">
+      <span class="title">한국 웹 접근성 인증</span>
+      <span class="note">휠체어에 앉아 노트북을 사용하는 국내 웹 인증 마크</span>
+    </figcaption>
+  </figure>
+
+  <figure class="fig">
+    <div class="frame">
+      <img
+        class="mark-img"
+        src={maMark.src}
+        width={maMark.width}
+        height={maMark.height}
+        alt="남색 쌍원 안에 MA 글자와 흰 지팡이를 짚은 시각장애인이 그려진 한국정보접근성인증평가원 모바일 접근성 인증 마크"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <figcaption class="caption">
+      <span class="title">한국 모바일 접근성 인증</span>
+      <span class="note">흰 지팡이를 짚은 시각장애인이 그려진 국내 앱 인증 마크</span>
+    </figcaption>
+  </figure>
+
+  <figure class="fig">
+    <div class="frame">
+      <img
+        class="mark-img"
+        src={wauMark.src}
+        width={wauMark.width}
+        height={wauMark.height}
+        alt="컴퓨터 모니터 화면 안에 휠체어 픽토그램과 WAU 글자가 들어간 한국신체장애인복지회 웹 접근성 인증 마크"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <figcaption class="caption">
+      <span class="title">한국 웹 접근성 인증 (구 WAU)</span>
+      <span class="note">컴퓨터 모니터 안에 휠체어를 넣은 과거 국내 민간 웹 인증 마크</span>
+    </figcaption>
+  </figure>
+
+  <figure class="fig">
+    <div class="frame">
+      <img
+        class="mark-img"
+        src={hkDars.src}
+        width={hkDars.width}
+        height={hkDars.height}
+        alt="지팡이 짚은 고령자, 노트북 사용자, 뇌, 눈, 귀, 휠체어 픽토그램이 일렬로 배치된 홍콩 디지털 접근성 인증(DARS) 로고"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <figcaption class="caption">
+      <span class="title">홍콩 디지털 접근성 인증</span>
+      <span class="note">고령자와 시각, 청각, 인지 장애, 휠체어를 나열한 홍콩 디지털 인증 로고</span>
+    </figcaption>
+  </figure>
+</div>
+
+<style lang="scss">
+  .am-demo {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: rem(16);
+    margin: rem(24) 0 rem(32);
+    color-scheme: light;
+
+    @media (max-width: $bp-mobile) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: rem(24) rem(16);
+    }
+  }
+
+  .fig {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: rem(12);
+    margin: 0;
+    min-width: 0;
+  }
+
+  .frame {
+    display: grid;
+    place-items: center;
+    block-size: rem(128);
+    padding: rem(14);
+    background: #fff;
+  }
+
+  .mark-img {
+    display: block;
+    margin: 0;
+    inline-size: auto;
+    block-size: auto;
+    max-inline-size: 100%;
+    max-block-size: rem(98);
+    object-fit: contain;
+  }
+
+  .caption {
+    display: grid;
+    align-content: start;
+    gap: rem(3);
+    padding-inline: rem(2);
+    margin: 0;
+    text-align: left;
+  }
+
+  .title {
+    color: #222;
+    font-size: rem(14);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .note {
+    color: #555;
+    font-size: rem(13);
+    line-height: 1.5;
+  }
+</style>
